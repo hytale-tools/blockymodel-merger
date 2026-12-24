@@ -42,7 +42,8 @@ type AccessoryEntry struct {
 	Variants         map[string]VariantEntry `json:"Variants"`
 	Textures         map[string]TextureEntry `json:"Textures"` // For pre-colored textures at top level
 	FallbackPartIds  []string                `json:"FallbackPartIds,omitempty"` // Retired entry IDs this entry replaces
-	
+	HidesSkinProperties []string             `json:"HidesSkinProperties,omitempty"` // Character slots this accessory hides when worn, e.g. "Ears", "EarAccessory"
+
 	// HeadAccessory-specific fields
 	HeadAccessoryType string `json:"HeadAccessoryType,omitempty"` // "Simple", "HalfCovering", "FullyCovering"
 	
