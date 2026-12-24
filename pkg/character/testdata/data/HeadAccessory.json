@@ -1,0 +1,5 @@
+[
+  {"Id": "Hoodie", "HeadAccessoryType": "FullyCovering", "HidesSkinProperties": ["Ears", "EarAccessory"]},
+  {"Id": "Bat_Mask", "HeadAccessoryType": "FullyCovering", "HidesSkinProperties": ["Ears", "EarAccessory", "FaceAccessory"]},
+  {"Id": "Bandana", "HeadAccessoryType": "Simple"}
+]

@@ -1,0 +1,9 @@
+[
+  {
+    "Id": "Face_Neutral",
+    "Model": "Characters/Faces/Face_Neutral.blockymodel",
+    "GreyscaleTexture": "Characters/Faces/Face.png",
+    "GradientSet": "Skin",
+    "IsDefaultAsset": true
+  }
+]

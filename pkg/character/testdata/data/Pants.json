@@ -1,0 +1,19 @@
+[
+  {
+    "Id": "Basic_Pants",
+    "Model": "Characters/Pants/Basic_Pants.blockymodel",
+    "GradientSet": "Cloth"
+  },
+  {
+    "Id": "Jeans",
+    "FallbackPartIds": ["Old_Jeans"],
+    "Model": "Characters/Pants/Jeans.blockymodel",
+    "GradientSet": "Colored_Cotton",
+    "Variants": {
+      "Ripped": {
+        "FallbackPartId": "Ripped_Jeans",
+        "Model": "Characters/Pants/Jeans_Ripped.blockymodel"
+      }
+    }
+  }
+]

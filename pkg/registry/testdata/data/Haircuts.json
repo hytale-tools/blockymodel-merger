@@ -1,0 +1,28 @@
+[
+  {
+    "Id": "Short",
+    "Model": "Characters/Haircuts/Short.blockymodel",
+    "GreyscaleTexture": "Characters/Haircuts/Short.png",
+    "GradientSet": "Hair"
+  },
+  {
+    "Id": "Spiky",
+    "FallbackPartIds": ["Spikey", "Short"],
+    "Model": "Characters/Haircuts/Spiky.blockymodel",
+    "GreyscaleTexture": "Characters/Haircuts/Spiky.png",
+    "GradientSet": "Hair"
+  },
+  {
+    "Id": "Braids",
+    "Model": "Characters/Haircuts/Braids.blockymodel",
+    "GreyscaleTexture": "Characters/Haircuts/Braids.png",
+    "GradientSet": "Hair",
+    "Variants": {
+      "Long": {
+        "FallbackPartId": "LongBraids",
+        "Model": "Characters/Haircuts/Braids_Long.blockymodel",
+        "GreyscaleTexture": "Characters/Haircuts/Braids_Long.png"
+      }
+    }
+  }
+]
