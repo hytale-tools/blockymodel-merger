@@ -193,7 +193,8 @@ func (c *CharacterData) ResolveAccessories(reg *registry.Registry) (*ResolveResu
 // hiddenSlots returns the accessory types the worn head and face accessories
 // hide, from their HidesSkinProperties (e.g. a hood hiding "Ears" and
 // "EarAccessory"). Slot names map to accessory types by lowercasing the first
-// letter. A face accessory hidden by the head accessory hides nothing itself.
+// letter. A face accessory hidden by the head accessory hides nothing itself,
+// and neither does an accessory whose model file is missing.
 func (c *CharacterData) hiddenSlots(reg *registry.Registry) map[string]bool {
 	hidden := map[string]bool{}
 	hideFrom := func(accessoryType string, value *string) {
@@ -201,6 +202,15 @@ func (c *CharacterData) hiddenSlots(reg *registry.Registry) map[string]bool {
 			return
 		}
 		spec, _ := canonicalSpec(reg, accessoryType, ParseAccessorySpec(*value))
+		// Only an accessory that will actually be drawn may hide parts: one
+		// whose model is missing must not leave the character without them.
+		path, err := reg.LookupWithVariant(accessoryType, spec.ID, spec.Variant)
+		if err != nil {
+			return
+		}
+		if _, err := os.Stat(path); err != nil {
+			return
+		}
 		entry, err := reg.GetEntry(accessoryType, spec.ID)
 		if err != nil || entry == nil {
 			return

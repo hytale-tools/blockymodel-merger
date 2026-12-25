@@ -1,6 +1,7 @@
 package character
 
 import (
+	"os"
 	"reflect"
 	"testing"
 
@@ -8,7 +9,17 @@ import (
 )
 
 func TestHiddenSlots(t *testing.T) {
-	reg, err := registry.Load("testdata")
+	// Model paths resolve relative to the working directory, so run from
+	// testdata. Models live in testdata/models: "assets/" is gitignored.
+	wd, err := os.Getwd()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := os.Chdir("testdata"); err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { os.Chdir(wd) })
+	reg, err := registry.Load("", "data", "models")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -23,6 +34,9 @@ func TestHiddenSlots(t *testing.T) {
 		{"face accessory hides eyebrows", "", "Blindfold", map[string]bool{"eyebrows": true}},
 		{"both combine", "Hoodie", "Blindfold", map[string]bool{"ears": true, "earAccessory": true, "eyebrows": true}},
 		{"hidden face accessory hides nothing", "Bat_Mask", "Blindfold", map[string]bool{"ears": true, "earAccessory": true, "faceAccessory": true}},
+		{"variant model counts", "", "Blindfold.Red.Thin", map[string]bool{"eyebrows": true}},
+		{"missing model hides nothing", "Missing_Hood", "", map[string]bool{}},
+		{"missing variant model hides nothing", "", "Blindfold.Red.Gone", map[string]bool{}},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {

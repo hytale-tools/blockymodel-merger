@@ -1,5 +1,6 @@
 [
-  {"Id": "Hoodie", "HeadAccessoryType": "FullyCovering", "HidesSkinProperties": ["Ears", "EarAccessory"]},
-  {"Id": "Bat_Mask", "HeadAccessoryType": "FullyCovering", "HidesSkinProperties": ["Ears", "EarAccessory", "FaceAccessory"]},
-  {"Id": "Bandana", "HeadAccessoryType": "Simple"}
+  {"Id": "Hoodie", "Model": "Hoodie.blockymodel", "HeadAccessoryType": "FullyCovering", "HidesSkinProperties": ["Ears", "EarAccessory"]},
+  {"Id": "Bat_Mask", "Model": "Bat_Mask.blockymodel", "HeadAccessoryType": "FullyCovering", "HidesSkinProperties": ["Ears", "EarAccessory", "FaceAccessory"]},
+  {"Id": "Bandana", "Model": "Bandana.blockymodel", "HeadAccessoryType": "Simple"},
+  {"Id": "Missing_Hood", "Model": "Missing_Hood.blockymodel", "HeadAccessoryType": "FullyCovering", "HidesSkinProperties": ["Ears", "EarAccessory"]}
 ]

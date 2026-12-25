@@ -1,3 +1,4 @@
 [
-  {"Id": "Blindfold", "HidesSkinProperties": ["Eyebrows"]}
+  {"Id": "Blindfold", "Model": "Glasses.blockymodel", "HidesSkinProperties": ["Eyebrows"],
+   "Variants": {"Thin": {"Model": "Blindfold.blockymodel"}, "Gone": {"Model": "Missing_Blindfold.blockymodel"}}}
 ]
