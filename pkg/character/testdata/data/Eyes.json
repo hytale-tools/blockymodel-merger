@@ -1,0 +1,9 @@
+[
+  {
+    "Id": "Medium_Eyes",
+    "Model": "Characters/Eyes/Medium_Eyes.blockymodel",
+    "GreyscaleTexture": "Characters/Eyes/Medium_Eyes.png",
+    "GradientSet": "Eyes_Gradient",
+    "IsDefaultAsset": true
+  }
+]

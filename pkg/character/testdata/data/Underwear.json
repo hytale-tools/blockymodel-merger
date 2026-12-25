@@ -1,0 +1,9 @@
+[
+  {
+    "Id": "Suit",
+    "Model": "Characters/Underwear/Suit.blockymodel",
+    "GreyscaleTexture": "Characters/Underwear/Suit.png",
+    "GradientSet": "Colored_Cotton",
+    "IsDefaultAsset": true
+  }
+]

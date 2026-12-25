@@ -60,10 +60,11 @@ type ResolveResult struct {
 func (c *CharacterData) ResolveAccessories(reg *registry.Registry) (*ResolveResult, error) {
 	result := &ResolveResult{}
 	skinTone := c.GetSkinTone()
+	hidden := c.hiddenSlots(reg)
 
 	// Helper to add an accessory if it's set
 	addAccessory := func(accessoryType string, value *string) {
-		if value == nil || *value == "" {
+		if value == nil || *value == "" || hidden[accessoryType] {
 			return
 		}
 
@@ -128,7 +129,7 @@ func (c *CharacterData) ResolveAccessories(reg *registry.Registry) (*ResolveResu
 	
 	// Handle haircut based on headAccessory type
 	// FullyCovering: skip haircut (it's hidden under the head accessory)
-	if headAccessoryEntry == nil || headAccessoryEntry.HeadAccessoryType != "FullyCovering" {
+	if !hidden["haircut"] && (headAccessoryEntry == nil || headAccessoryEntry.HeadAccessoryType != "FullyCovering") {
 		if headAccessoryEntry != nil && headAccessoryEntry.HeadAccessoryType == "HalfCovering" && c.Haircut != nil && *c.Haircut != "" {
 			// HalfCovering: check if haircut requires generic
 			haircutSpec, _ := canonicalSpec(reg, "haircut", ParseAccessorySpec(*c.Haircut))
@@ -187,4 +188,40 @@ func (c *CharacterData) ResolveAccessories(reg *registry.Registry) (*ResolveResu
 	addAccessory("earAccessory", c.EarAccessory)
 
 	return result, nil
+}
+
+// hiddenSlots returns the accessory types the worn head and face accessories
+// hide, from their HidesSkinProperties (e.g. a hood hiding "Ears" and
+// "EarAccessory"). Slot names map to accessory types by lowercasing the first
+// letter. A face accessory hidden by the head accessory hides nothing itself,
+// and neither does an accessory whose model file is missing.
+func (c *CharacterData) hiddenSlots(reg *registry.Registry) map[string]bool {
+	hidden := map[string]bool{}
+	hideFrom := func(accessoryType string, value *string) {
+		if value == nil || *value == "" || hidden[accessoryType] {
+			return
+		}
+		spec, _ := canonicalSpec(reg, accessoryType, ParseAccessorySpec(*value))
+		// Only an accessory that will actually be drawn may hide parts: one
+		// whose model is missing must not leave the character without them.
+		path, err := reg.LookupWithVariant(accessoryType, spec.ID, spec.Variant)
+		if err != nil {
+			return
+		}
+		if _, err := os.Stat(path); err != nil {
+			return
+		}
+		entry, err := reg.GetEntry(accessoryType, spec.ID)
+		if err != nil || entry == nil {
+			return
+		}
+		for _, slot := range entry.HidesSkinProperties {
+			if slot != "" {
+				hidden[strings.ToLower(slot[:1])+slot[1:]] = true
+			}
+		}
+	}
+	hideFrom("headAccessory", c.HeadAccessory)
+	hideFrom("faceAccessory", c.FaceAccessory)
+	return hidden
 }

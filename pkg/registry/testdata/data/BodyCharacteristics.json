@@ -1,0 +1,15 @@
+[
+  {
+    "Id": "Default",
+    "Model": "Characters/Player.blockymodel",
+    "GradientSet": "Skin",
+    "GreyscaleTexture": "Characters/Player_Greyscale.png",
+    "IsDefaultAsset": true
+  },
+  {
+    "Id": "Muscular",
+    "Model": "Characters/Player.blockymodel",
+    "GradientSet": "Skin",
+    "GreyscaleTexture": "Characters/Player_Muscular_Greyscale.png"
+  }
+]

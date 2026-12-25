@@ -1,0 +1,8 @@
+[
+  {
+    "Id": "Medium",
+    "Model": "Characters/Eyebrows/Medium.blockymodel",
+    "GradientSet": "Hair",
+    "IsDefaultAsset": true
+  }
+]

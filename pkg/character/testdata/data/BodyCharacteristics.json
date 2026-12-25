@@ -1,0 +1,9 @@
+[
+  {
+    "Id": "Default",
+    "Model": "Characters/Player.blockymodel",
+    "GradientSet": "Skin",
+    "GreyscaleTexture": "Characters/Player_Greyscale.png",
+    "IsDefaultAsset": true
+  }
+]

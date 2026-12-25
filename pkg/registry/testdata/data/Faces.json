@@ -1,0 +1,22 @@
+[
+  {
+    "Id": "Face_A",
+    "Model": "Characters/Faces/Face_A.blockymodel",
+    "GreyscaleTexture": "Characters/Faces/Face_A.png",
+    "GradientSet": "Skin",
+    "IsDefaultAsset": true
+  },
+  {
+    "Id": "Face_B",
+    "Model": "Characters/Faces/Face_B.blockymodel",
+    "GreyscaleTexture": "Characters/Faces/Face_B.png",
+    "GradientSet": "Skin",
+    "IsDefaultAsset": true
+  },
+  {
+    "Id": "Face_C",
+    "Model": "Characters/Faces/Face_C.blockymodel",
+    "GreyscaleTexture": "Characters/Faces/Face_C.png",
+    "GradientSet": "Skin"
+  }
+]
