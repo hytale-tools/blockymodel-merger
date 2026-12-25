@@ -130,8 +130,11 @@ func quadNormalDir(shape *blockymodel.Shape) string {
 }
 
 func generateQuad(shape *blockymodel.Shape, transform Mat4) []Face {
+	// A quad has only size.x (width) and size.y (height), whichever way it
+	// faces; the corners match the GLB exporter's (BL, BR, TR, TL as seen from
+	// the side the normal points to).
 	size := shapeSize(shape, Vec3{1, 1, 0})
-	hx, hy, hz := size.X/2, size.Y/2, size.Z/2
+	w, h := size.X/2, size.Y/2
 	ft := finalTransform(shape, transform)
 
 	var verts [4]Vec3
@@ -140,22 +143,22 @@ func generateQuad(shape *blockymodel.Shape, transform Mat4) []Face {
 
 	switch quadNormalDir(shape) {
 	case "+X":
-		verts = [4]Vec3{{0, -hy, -hz}, {0, hy, -hz}, {0, hy, hz}, {0, -hy, hz}}
+		verts = [4]Vec3{{0, -h, w}, {0, -h, -w}, {0, h, -w}, {0, h, w}}
 		normal, faceName = Vec3{1, 0, 0}, "right"
 	case "-X":
-		verts = [4]Vec3{{0, -hy, hz}, {0, hy, hz}, {0, hy, -hz}, {0, -hy, -hz}}
+		verts = [4]Vec3{{0, -h, -w}, {0, -h, w}, {0, h, w}, {0, h, -w}}
 		normal, faceName = Vec3{-1, 0, 0}, "left"
 	case "+Y":
-		verts = [4]Vec3{{-hx, 0, -hz}, {hx, 0, -hz}, {hx, 0, hz}, {-hx, 0, hz}}
+		verts = [4]Vec3{{-w, 0, h}, {w, 0, h}, {w, 0, -h}, {-w, 0, -h}}
 		normal, faceName = Vec3{0, 1, 0}, "top"
 	case "-Y":
-		verts = [4]Vec3{{-hx, 0, hz}, {hx, 0, hz}, {hx, 0, -hz}, {-hx, 0, -hz}}
+		verts = [4]Vec3{{-w, 0, -h}, {w, 0, -h}, {w, 0, h}, {-w, 0, h}}
 		normal, faceName = Vec3{0, -1, 0}, "bottom"
 	case "-Z":
-		verts = [4]Vec3{{hx, -hy, 0}, {-hx, -hy, 0}, {-hx, hy, 0}, {hx, hy, 0}}
+		verts = [4]Vec3{{w, -h, 0}, {-w, -h, 0}, {-w, h, 0}, {w, h, 0}}
 		normal, faceName = Vec3{0, 0, -1}, "back"
 	default: // +Z
-		verts = [4]Vec3{{-hx, -hy, 0}, {hx, -hy, 0}, {hx, hy, 0}, {-hx, hy, 0}}
+		verts = [4]Vec3{{-w, -h, 0}, {w, -h, 0}, {w, h, 0}, {-w, h, 0}}
 		normal, faceName = Vec3{0, 0, 1}, "front"
 	}
 
@@ -228,6 +231,10 @@ func reversedFaces(faces []Face) []Face {
 // using the shape's original (pre-stretch) size.
 func faceUVDims(shape *blockymodel.Shape, textureFace string) (float32, float32) {
 	size := shapeSize(shape, Vec3{1, 1, 1})
+	if shape.Type == "quad" {
+		// A quad's one face spans its x by y size, whatever its name.
+		return size.X, size.Y
+	}
 	switch textureFace {
 	case "front", "back":
 		return size.X, size.Y
