@@ -692,10 +692,6 @@ func (e *GLBExporter) createQuadMesh(node *blockymodel.Node, materialIdx uint32,
 		stretchZ = node.Shape.Stretch.Z
 	}
 
-	// Apply absolute stretch for sizing
-	sizeX *= math.Abs(stretchX)
-	sizeY *= math.Abs(stretchY)
-
 	scale := 1.0 / 16.0
 	hx := sizeX * scale / 2
 	hy := sizeY * scale / 2
@@ -777,6 +773,17 @@ func (e *GLBExporter) createQuadMesh(node *blockymodel.Node, materialIdx uint32,
 			{float32(hx + ox), float32(-hy + oy), float32(oz)},  // BR
 		}
 		normal = [3]float32{0, 0, 1}
+	}
+
+	// Stretch scales the placed quad along the world axes, as the Blockbench
+	// plugin and blockyrender do: a sideways (±X) quad's width lies on Z, so
+	// it takes stretch.z, not stretch.x; a flat (±Y) quad's depth takes
+	// stretch.z, not stretch.y. Scale about the offset so the quad's position
+	// stays put and only its size changes.
+	for i := range positions {
+		positions[i][0] = float32(ox + (float64(positions[i][0])-ox)*math.Abs(stretchX))
+		positions[i][1] = float32(oy + (float64(positions[i][1])-oy)*math.Abs(stretchY))
+		positions[i][2] = float32(oz + (float64(positions[i][2])-oz)*math.Abs(stretchZ))
 	}
 
 	// Apply stretch flip to vertices (mirrors geometry)
